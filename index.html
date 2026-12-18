@@ -31,6 +31,9 @@ nav b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:21p
 nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:#cfccc8;font-size:15px}
 nav ul a:hover{color:#fff}
+nav ul a.on{color:#fff;box-shadow:inset 0 -2px 0 var(--red)}
+section[id]{scroll-margin-top:70px}
+html{scroll-behavior:smooth}
 
 /* hero */
 .hero{position:relative;height:230vh}
@@ -328,6 +331,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  const hero=$('top'),frame=$('frame'),img=$('himg'),n1=$('n1'),n2=$('n2'),lede=$('lede'),nav=$('nav'),bar=$('bar'),xp=$('experience'),rail=$('rail'),track=$('track');
  const wide=()=>innerWidth>900;
  const heads=[...document.querySelectorAll('section h2')];
+ const navLinks=[...document.querySelectorAll('nav ul a')];
+ const secs=navLinks.map(a=>[a.getAttribute('href').slice(1),document.getElementById(a.getAttribute('href').slice(1))]).filter(x=>x[1]);
  const sizeXp=()=>{xp.style.height=wide()&&!still?(rail.scrollWidth-innerWidth+innerHeight)+'px':'auto'};
  const ro=new ResizeObserver(sizeXp);ro.observe(rail);addEventListener('resize',sizeXp);sizeXp();
 
@@ -337,7 +342,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   const y=scrollY,vh=innerHeight;
   bar.style.transform=`scaleX(${y/Math.max(document.documentElement.scrollHeight-vh,1)})`;
   nav.classList.toggle('solid',y>(innerWidth<=760?60:vh*.6));
-  nav.classList.toggle('hide',y>lastY&&y>vh*1.2);
+  {let cur='';secs.forEach(([id,el])=>{if(el.getBoundingClientRect().top<vh*.4)cur=id});navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))}
   vel=y-lastY;lastY=y;
   const lightWords=()=>{const r=lit.getBoundingClientRect(),q=Math.min(Math.max((vh*.85-r.top)/(r.height+vh*.35),0),1),k=Math.floor(q*words.length*1.05);words.forEach((w,i)=>w.classList.toggle('on',i<k))};
   if(innerWidth<=760){lightWords();heads.forEach(h=>{const r=h.getBoundingClientRect(),c=(r.top+r.height/2-vh/2)/vh;h.style.transform=`translateX(${Math.max(Math.min(c,.6),0)*30}vw)`});const hh=hero.offsetHeight||1,yy=Math.min(Math.max(y,0),hh),pp=yy/hh;
