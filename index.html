@@ -139,7 +139,7 @@ nav ul a:hover{color:#fff}
 .chips em:nth-child(odd){border-color:var(--red)}.chips em:nth-child(even){border-color:var(--teal)}
 @media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.fc.song{grid-row:auto}}
 @media(max-width:520px){.row a:not(.act),.contact .row strong{flex-basis:100%;order:2;font-size:20px}.row span{order:1;flex:1}.row a.act{order:1}}
-@media(max-width:520px){.bento{grid-template-columns:minmax(0,1fr)}.fc.song,.fc.wide{grid-column:auto}.fc{min-height:0}}
+@media(max-width:520px){.bento{display:block}.fc.song,.fc.wide{min-height:0;margin:12px 0}.fc.song{margin-top:0}.fc:not(.song):not(.wide){flex-direction:row;align-items:baseline;justify-content:space-between;gap:16px;min-height:0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 2px;transform:none!important}.fc:not(.song):not(.wide) span{font-size:15px}.fc:not(.song):not(.wide) b{margin:0;font-size:24px;text-align:right;color:#f2efea}.chips em{font-size:20px}.chips em:nth-child(n){border-color:var(--line)}}
 
 /* contact */
 .contact{position:relative;padding-block:clamp(90px,14vw,190px);overflow:hidden;background:radial-gradient(ellipse 55% 80% at 0% 100%,rgba(210,4,45,.55),transparent 70%),radial-gradient(ellipse 55% 80% at 100% 0%,rgba(18,163,163,.45),transparent 70%),#0a0a0b}
@@ -152,6 +152,7 @@ nav ul a:hover{color:#fff}
 .row a:hover{color:#7fe3e2}
 .row a.act{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--teal);color:#032423;font:600 15px Inter,sans-serif;text-decoration:none}
 .row a.act:hover{background:#19bdbc;color:#032423}
+.row a.act.alt{background:transparent;color:#7fe3e2;box-shadow:inset 0 0 0 1.5px var(--teal)}.row a.act.alt:hover{background:rgba(18,163,163,.15);color:#7fe3e2}
 .cta{margin-top:40px}
 footer{padding:26px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
@@ -283,7 +284,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <section class="contact" id="contact"><div class="wrap">
  <h2 class="rv">Let's <i>talk.</i></h2>
  <div class="rows">
-  <div class="row"><span>Phone</span><a href="tel:+17057277345">705-727-7345</a><a class="act" href="tel:+17057277345">Call</a></div>
+  <div class="row"><span>Phone</span><a href="tel:+17057277345">705-727-7345</a><a class="act" href="tel:+17057277345">Call</a><a class="act alt" href="sms:+17057277345">Text</a></div>
   <div class="row"><span>Email</span><a href="mailto:Audrey.Hobson@Outlook.com">Audrey.Hobson@Outlook.com</a><a class="act" href="mailto:Audrey.Hobson@Outlook.com">Email</a></div>
   <div class="row"><span>Location</span><strong>Barrie, ON</strong></div>
  </div>
