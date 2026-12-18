@@ -92,12 +92,12 @@ nav ul a:hover{color:#fff}
 .xp h2 i{color:var(--red)}
 .xp header p{margin:0;color:var(--mute);max-width:26em}
 .rail{display:flex;gap:clamp(16px,2vw,28px);padding-inline:max(5vw,16px);width:max-content;will-change:transform}
-.job{width:min(78vw,440px);min-height:clamp(320px,52vh,460px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.job{width:min(78vw,380px);align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.2vw,28px);display:flex;flex-direction:column;position:relative;overflow:hidden}
 .job::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
 .job .k{font-size:14px;color:var(--c);font-weight:600;display:flex;justify-content:space-between;gap:12px}.job .dt{color:var(--mute);font-weight:500;letter-spacing:.04em}
-.job h3{font-size:clamp(30px,3vw,40px);margin:10px 0 18px}
-.job ul{margin:auto 0 0;padding:0;list-style:none}
-.job li{padding:10px 0;border-top:1px solid var(--line);color:#d9d6d2}
+.job h3{font-size:clamp(24px,2.2vw,30px);margin:6px 0 10px;line-height:1.15}
+.job ul{margin:0;padding:0;list-style:none}
+.job li{padding:7px 0;border-top:1px solid var(--line);color:#d9d6d2;font-size:15px;line-height:1.4}
 .job .glow{position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-90px;background:radial-gradient(var(--c),transparent 70%);opacity:.22}
 
 /* courses */
@@ -169,8 +169,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  .xp{height:auto!important}
  .xp .pin{position:static;height:auto;padding-block:80px 40px}
  .rail{flex-direction:column;width:auto;transform:none!important}
- .job{width:100%;min-height:0}
- .job ul{margin-top:12px}
+ .rail{gap:12px}
+ .job{width:100%;padding:18px 20px}
+ .job h3{font-size:24px;margin:4px 0 8px}
+ .job li{padding:6px 0;font-size:14.5px}
+ .job .glow{width:180px;height:180px;right:-70px;top:-70px}
 }
 @media(max-width:760px){
  .lede{left:max(5vw,16px);right:auto;top:auto;bottom:24px;width:auto;max-width:520px}
